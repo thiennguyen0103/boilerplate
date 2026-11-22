@@ -1,0 +1,4 @@
+export const USERS_TOKENS = {
+  USER_REPOSITORY: Symbol('USER_REPOSITORY'),
+  USER_SESSION_REVOKER: Symbol('USER_SESSION_REVOKER'),
+} as const;

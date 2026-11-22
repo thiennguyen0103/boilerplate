@@ -1,0 +1,30 @@
+{
+  "name": "fullstack-clean-boilerplate",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @acme/api --filter @acme/web --filter @acme/admin dev",
+    "build": "pnpm -r build",
+    "lint": "oxlint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @acme/api test:e2e",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "prepare": "lefthook install",
+    "hooks:install": "lefthook install",
+    "db:generate": "pnpm --filter @acme/api migration:generate",
+    "db:create": "pnpm --filter @acme/api migration:create",
+    "db:run": "pnpm --filter @acme/api migration:run",
+    "db:revert": "pnpm --filter @acme/api migration:revert",
+    "db:show": "pnpm --filter @acme/api migration:show",
+    "db:seed": "pnpm --filter @acme/api seed:authorization",
+    "admin:grant": "pnpm --filter @acme/api admin:grant"
+  },
+  "devDependencies": {
+    "lefthook": "^2.2.4",
+    "oxfmt": "^0.79.0",
+    "oxlint": "^1.0.0",
+    "typescript": "^5.7.0"
+  }
+}

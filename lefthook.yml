@@ -1,0 +1,29 @@
+# https://lefthook.dev — install: pnpm hooks:install
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: oxlint
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs}'
+      run: pnpm exec oxlint {staged_files}
+
+    - name: oxfmt
+      glob: '*.{js,jsx,ts,tsx,mjs,cjs,json,md,yml,yaml}'
+      run: pnpm exec oxfmt {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: conventional commit
+      run: |
+        msg="$(head -n 1 "{1}" | tr -d '\r')"
+        case "$msg" in
+          Merge\ *|Revert\ *|fixup!\ *|squash!\ *|'') exit 0 ;;
+        esac
+        echo "$msg" | grep -qE '^(feat|fix|refactor|docs|test|chore|perf|ci|build|style|revert)(\([a-z0-9._-]+\))?(!)?: .+' \
+          || { echo "Use Conventional Commits, e.g. feat: add user registration"; exit 1; }
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm typecheck
